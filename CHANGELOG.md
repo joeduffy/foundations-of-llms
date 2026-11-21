@@ -67,8 +67,14 @@ control that the book did not previously cover. Added two Watch List papers: mHC
 2025), the residual-connection design adopted in DeepSeek-V4, and chain-of-thought monitoring
 (Baker et al., 2025), which the GPT-5 system card cites in its commitment to monitorable
 reasoning. Updated Part VIII and the Epilogue for DeepSeek-V4's compressed-attention route to
-million-token context and for reward hacking as a failure mode of verifiable rewards. Net: 86
-papers (71 core, 15 appendix).
+million-token context and for reward hacking as a failure mode of verifiable rewards.
+
+Added recurrent-depth Transformers to the Watch List with two papers: Universal Transformers
+(Dehghani et al., 2018), which introduced weight-tied recurrence over depth with per-position
+halting, and Geiping et al. (2025), which scaled latent recurrence to a 3.5B-parameter language
+model. The Watch List now spans 2018–2025 because the older paper's significance for language
+models rests on the same open question as the newer one's. Ouro and Loopie are cited in prose
+under the methods-over-reports policy. Net: 88 papers (71 core, 17 appendix).
 
 ## First Edition — February 18, 2026
 

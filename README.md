@@ -20,8 +20,8 @@ This book assembles the essential papers that shaped the development of large la
 - **Part VII**: Open LLMs and Modern Frontier (2023–2024) - 9 papers
 - **Part VIII**: Reasoning and the Open Frontier (2024–2026) - 8 papers
 
-### Appendices (15 papers)
-- **Appendix A**: The Watch List (2023–2025) - 7 papers
+### Appendices (17 papers)
+- **Appendix A**: The Watch List (2018–2025) - 9 papers
 - **Appendix B**: Foundations of Agents (2021–2025) - 8 papers
 
 ## Building the Book

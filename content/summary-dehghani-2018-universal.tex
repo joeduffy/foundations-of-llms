@@ -1,0 +1,14 @@
+% Paper Summary: Universal Transformers (Dehghani et al., 2018)
+
+\begin{papersummary}{2018}{Universal Transformers}{Mostafa Dehghani, Stephan Gouws, Oriol Vinyals, Jakob Uszkoreit, Lukasz Kaiser}{Dehghani et al. made the Transformer recurrent in depth\index{recurrent depth}\index{Universal Transformer}, applying one weight-tied block repeatedly to every position in parallel, with an optional halting mechanism that lets the model decide how much computation each position receives.}
+
+\summaryheading{Key Ideas}
+The Universal Transformer recurs over successive revisions of each position's representation while keeping the sequence dimension parallel. At each step, multi-head self-attention exchanges information across positions and a transition function updates each position, with parameters shared across both positions and steps. Run for a fixed number of steps, the model is a \hyperref[paper:vaswani-2017]{Transformer (Vaswani et al., 2017)} with tied layers and an added timestep embedding. Adaptive Computation Time (Graves, 2016) supplies per-position halting: a halted position copies its state forward until all positions halt or a step limit is reached. Given sufficient memory the model is computationally universal, which the paper illustrates by reducing the Neural GPU to it with the step count set to the input length. On LAMBADA, test perplexity fell from 7321 for the Transformer to 142 with dynamic halting. On WMT14 En--De, a fixed-step model improved BLEU from 28.0 to 28.9, and halting marginally degraded translation. Length generalization remained partial: trained on length 40 and tested on length 400, sequence-level accuracy on addition was 2\%.
+
+\summaryheading{Follow-on Works}
+This paper is included in the appendix reserved for work whose significance is not yet settled (see the appendix introduction). Language modeling at scale followed the fixed-depth path of distinct layers, while ALBERT (Lan et al., 2019) applied cross-layer weight sharing to pretraining at fixed depth. Looped Transformers later returned as an object of theoretical and small-scale study (Giannou et al., 2023; Yang et al., 2023; Fan et al., 2024), and \hyperref[paper:geiping-2025-recurrent-depth]{Geiping et al. (2025)} brought recurrent depth to language-model pretraining at the scale of billions of parameters.
+
+\summaryheading{Lasting Contributions}
+The paper established the design that later looped language models inherit: a shared block, a variable number of iterations, and a learned or computed decision about when to stop. Its standing in the lineage of large language models depends on whether recurrent depth earns a durable role in frontier architectures.
+
+\end{papersummary}

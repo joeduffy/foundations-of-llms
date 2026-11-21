@@ -79,7 +79,7 @@ The book is organized into eight chronological parts and two appendices:
 - **Part VI** – Efficiency, Alignment, and Reasoning (2021–2022)
 - **Part VII** – Open LLMs and Modern Frontier (2023–2024)
 - **Part VIII** – Reasoning and the Open Frontier (2024–2026)
-- **Appendix A** – The Watch List (2023–2025)
+- **Appendix A** – The Watch List (2018–2025)
 - **Appendix B** – Foundations of Agents (2021–2025)
 
 Each part has a `content/partN-intro.tex` (prose), `content/partN-papers.tex` (paper includes), and individual
