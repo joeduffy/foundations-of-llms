@@ -54,9 +54,11 @@
 
 % Paper summary page environment (refined academic style)
 % Set via \papertoclabel{toc text}{label} immediately before \input-ing a
-% paper summary; consumed below so the TOC entry and \label anchor bind to
-% the fresh page \clearpage starts, not to whatever anchor preceded it.
+% paper summary. It starts the summary's page so that the author \index
+% entries following it, and the TOC entry and \label anchor consumed below,
+% all bind to that page.
 \newcommand{\papertoclabel}[2]{%
+  \clearpage
   \gdef\CurrentPaperTocText{#1}%
   \gdef\CurrentPaperLabel{#2}%
 }
@@ -73,7 +75,6 @@
   \fi
 }
 \newenvironment{papersummary}[4]{% year, title, authors, one-sentence summary
-  \clearpage
   \phantomsection
   \addcontentsline{toc}{subsection}{\CurrentPaperTocText}%
   \label{\CurrentPaperLabel}%
@@ -114,9 +115,10 @@
 
 \newcommand{\summaryheading}[1]{%
   \vspace{0.5em}%
-  \noindent{\scshape\bfseries #1}%
-  \vspace{0.3em}%
-  \par\noindent%
+  \noindent{\scshape\bfseries #1}\par
+  % The penalty keeps a heading with its text when mdframed splits across pages.
+  \nobreak\vskip 0.3em\relax
+  \noindent%
 }
 
 % Professional page geometry for digital reading
