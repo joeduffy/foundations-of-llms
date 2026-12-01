@@ -1,0 +1,14 @@
+% Paper Summary: ZeRO: Memory Optimizations Toward Training Trillion Parameter Models (Rajbhandari et al., 2020)
+
+\begin{papersummary}{2020}{ZeRO: Memory Optimizations Toward Training Trillion Parameter Models}{Samyam Rajbhandari, Jeff Rasley, Olatunji Ruwase, Yuxiong He}{ZeRO eliminates the memory redundancy of data-parallel training by partitioning optimizer states, gradients, and parameters across devices, enabling trillion-parameter training at communication cost comparable to standard data parallelism.}
+
+\summaryheading{Key Ideas}
+Standard data parallelism replicates a full copy of model parameters, gradients, and optimizer states on every GPU, wasting memory in proportion to cluster size---particularly under mixed-precision Adam (\hyperref[paper:kingma-ba-2014]{Kingma \& Ba, 2014}), where optimizer states consume the majority of device memory. The Zero Redundancy Optimizer (ZeRO) partitions these model states across data-parallel ranks instead of replicating them, in three progressive stages: ZeRO-1 partitions optimizer states alone (a fourfold reduction with no extra communication), ZeRO-2 adds gradient partitioning (an eightfold reduction), and ZeRO-3 partitions parameters themselves, gathering each layer's weights just before forward or backward computation and discarding them afterward. A companion set of optimizations, ZeRO-R, partitions activations and eliminates memory fragmentation. Because each parameter is fetched only when needed, memory consumption scales inversely with the number of devices while keeping communication volume within $1.5\times$ of standard data parallelism.
+
+\summaryheading{Follow-on Works}
+Microsoft's DeepSpeed library operationalized ZeRO, and PyTorch's Fully Sharded Data Parallel (FSDP) implemented the same sharding design natively in the standard deep learning stack. Combined with intra-layer tensor parallelism (\hyperref[paper:shoeybi-2019-megatron]{Shoeybi et al., 2019}) and pipeline parallelism, ZeRO-style sharding became the data-parallel axis of the ``3D parallelism'' used to train virtually every frontier language model. Subsequent extensions such as ZeRO-Offload and ZeRO-Infinity spilled partitioned states to host RAM and NVMe storage, and modern distributed implementations of newer optimizers such as Muon (\hyperref[paper:liu-2025-muon]{Liu et al., 2025}) continue to rely on ZeRO-style state sharding.
+
+\summaryheading{Lasting Contributions}
+ZeRO decoupled the maximum trainable model size from single-device memory without requiring manual model partitioning. Alongside tensor parallelism from Megatron-LM, sharded data parallelism is a load-bearing pillar of modern distributed training infrastructure, turning clusters of thousands of accelerators into a unified memory pool for frontier pretraining and post-training.
+
+\end{papersummary}

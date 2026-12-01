@@ -1,0 +1,14 @@
+% Paper Summary: Efficient Memory Management for Large Language Model Serving with PagedAttention (Kwon et al., 2023)
+
+\begin{papersummary}{2023}{Efficient Memory Management for Large Language Model Serving with PagedAttention}{Woosuk Kwon, Zhuohan Li, Siyuan Zhuang, Ying Sheng, Lianmin Zheng, Cody Hao Yu, Joseph E. Gonzalez, Hao Zhang, Ion Stoica}{PagedAttention adapts virtual-memory paging from operating systems to the Transformer key--value cache, eliminating memory fragmentation and enabling shared prefixes across concurrent requests for multi-fold gains in LLM serving throughput.}
+
+\summaryheading{Key Ideas}
+Autoregressive LLM serving is heavily memory-bandwidth and memory-capacity bound: the key--value (KV) cache grows dynamically with output length, which is unknown in advance. Prior serving engines pre-allocated contiguous GPU memory buffers sized to each request's maximum possible length, wasting 60--80\% of KV-cache memory through internal and external fragmentation and sharply limiting batch size. PagedAttention partitions each sequence's KV cache into fixed-size blocks (``pages'') stored in non-contiguous physical GPU memory and mapped through a per-request block table, just like virtual memory in an operating system. The attention kernel fetches key and value blocks on demand via the block table, reducing memory waste to under 4\%. Because logical blocks map cleanly onto physical blocks, requests sharing a system prompt, beam-search branch, or parallel sample share physical KV blocks automatically via copy-on-write, further multiplying effective batch capacity. Implemented in vLLM alongside iteration-level continuous batching, PagedAttention improves serving throughput by $2$--$4\times$ over prior systems with zero change to model outputs.
+
+\summaryheading{Follow-on Works}
+vLLM became the de facto open-source inference engine for language models, and paged KV-cache management was adopted across every major serving stack, including TensorRT-LLM, SGLang (which extended prefix sharing into RadixAttention), and FlashAttention's paged-KV kernels (\hyperref[paper:dao-2022]{Dao et al., 2022}). PagedAttention composes directly with architectural KV-cache compression methods in this volume---MQA (\hyperref[paper:shazeer-2019-mqa]{Shazeer, 2019}), GQA (\hyperref[paper:ainslie-2023-gqa]{Ainslie et al., 2023}), and MLA (\hyperref[paper:deepseek-2024-v2]{DeepSeek-AI, 2024})---and with speculative decoding (\hyperref[paper:leviathan-2022-speculative]{Leviathan et al., 2022}).
+
+\summaryheading{Lasting Contributions}
+PagedAttention established LLM serving as a distinct systems discipline parallel to distributed training. By bringing classic operating-system virtual memory directly into GPU attention kernels, it removed the primary systems bottleneck separating research checkpoints from economical production deployment.
+
+\end{papersummary}

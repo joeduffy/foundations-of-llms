@@ -1,0 +1,14 @@
+% Paper Summary: Toy Models of Superposition (Elhage et al., 2022)
+
+\begin{papersummary}{2022}{Toy Models of Superposition}{Nelson Elhage, Tristan Hume, Catherine Olsson, Nicholas Schiefer, Tom Henighan, Shauna Kravec, Zac Hatfield-Dodds, Robert Lasenby, Dawn Drain, Carol Chen, Roger Grosse, Sam McCandlish, Jared Kaplan, Dario Amodei, Martin Wattenberg, Christopher Olah}{This paper established superposition as the mechanism behind polysemantic neurons, showing that neural networks pack far more sparse features than they have dimensions by arranging them as nearly orthogonal directions in activation space.}
+
+\summaryheading{Key Ideas}
+A central mystery of neural network interpretability was \emph{polysemanticity}: individual neurons routinely activate for multiple unrelated concepts, frustrating attempts to read off internal computations neuron by neuron. Using simple linear-plus-ReLU autoencoder toy models trained to recover sparse input features through a narrow bottleneck, the authors show that networks exploit feature sparsity to represent more features than available dimensions---a phenomenon they term \emph{superposition}. As feature sparsity increases, the optimal geometry undergoes sharp phase transitions, packing features into antipodal pairs, triangles, pentagons, and higher-dimensional polytopes whose directions are almost orthogonal so that interference remains tolerable and can be filtered out by the ReLU nonlinearity. The paper further demonstrates that superposition extends beyond representation to computation itself, and links these geometric phase transitions to learning dynamics and adversarial vulnerability.
+
+\summaryheading{Follow-on Works}
+The superposition hypothesis directly motivated dictionary learning as the primary methodology of modern mechanistic interpretability. Sparse autoencoders (\hyperref[paper:cunningham-2023]{Cunningham et al., 2023}) operationalized the inverse problem---recovering the overcomplete basis of monosemantic features from polysemantic Transformer activations---and were subsequently scaled to production frontier models (including Anthropic's Claude feature dictionaries and attribution-graph circuit tracing). Related work on transcoders, crosscoders, and feature steering builds directly on the geometric picture formulated here.
+
+\summaryheading{Lasting Contributions}
+Toy Models of Superposition reframed mechanistic interpretability from looking at individual neurons to searching for linear directions in an overcomplete feature space. It supplied the conceptual foundation---and the central open theoretical problem---for all subsequent efforts to inspect, verify, and steer the internal representations of large language models.
+
+\end{papersummary}

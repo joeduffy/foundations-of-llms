@@ -69,12 +69,9 @@ control that the book did not previously cover. Added two Watch List papers: mHC
 reasoning. Updated Part VIII and the Epilogue for DeepSeek-V4's compressed-attention route to
 million-token context and for reward hacking as a failure mode of verifiable rewards.
 
-Added recurrent-depth Transformers to the Watch List with two papers: Universal Transformers
-(Dehghani et al., 2018), which introduced weight-tied recurrence over depth with per-position
-halting, and Geiping et al. (2025), which scaled latent recurrence to a 3.5B-parameter language
-model. The Watch List now spans 2018–2025 because the older paper's significance for language
-models rests on the same open question as the newer one's. Ouro and Loopie are cited in prose
-under the methods-over-reports policy. Net: 88 papers (71 core, 17 appendix).
+Added recurrent-depth Transformers to the Watch List with two papers: Universal Transformers (Dehghani et al., 2018), which introduced weight-tied recurrence over depth with per-position halting, and Geiping et al. (2025), which scaled latent recurrence to a 3.5B-parameter language model. The Watch List spans 2018–2026 because the older paper's significance for language models rests on the same open question as the newer one's. Ouro and Loopie are cited in prose under the methods-over-reports policy.
+
+**Audit pass — systems, scaling, reasoning, and Watch List recalibration.** Added eight foundational papers closing critical lineage gaps: ZeRO (Rajbhandari et al., 2020, Part V) for sharded data-parallel training; Switch Transformers (Fedus, Zoph & Shazeer, 2021, Part VI) bridging LSTM MoE to Transformer MoE; Tensor Programs V / $\mu$P (Yang et al., 2022, Part VI) for zero-shot hyperparameter transfer; STaR (Zelikman et al., 2022, Part VI) bridging prompted CoT to outcome-verified reasoning training; Toy Models of Superposition (Elhage et al., 2022, Part VI) grounding mechanistic interpretability ahead of Sparse Autoencoders; YaRN (Peng et al., 2023, Part VII) for RoPE long-context extension; PagedAttention / vLLM (Kwon et al., 2023, Part VII) for KV-cache serving systems; and Gated Delta Networks (Yang, Kautz & Hatamizadeh, 2024, Appendix A) bridging Mamba and Kimi Delta Attention. Removed PaLM (Chowdhery et al., 2022) under the methods-over-reports policy (cited in prose), swapped ReAct (2022) into Appendix B and Tree of Thoughts (2023) into Part VII, moved Kimi Linear (2025) and LatentMoE (2026) from Part VIII to Appendix A so Part VIII holds settled reasoning and training primitives (2024–2025) while Appendix A holds unsettled post-transformer architectural bets (2018–2026), renamed Parts VII and VIII to remove title overlap, fixed intra-year chronological inversions (`GPT-1`/`BERT`, `Kaplan`/`GPT-3`, 2021–2023), declared the text-only modality scope explicitly in the Prologue and README, corrected factual arrows and added new lineages in the concept family tree, fixed split author index entries (`Wei, Yixuan` and `Wu, Jeffrey`), normalized quotes and em-dashes, and cleaned up legacy `-new` chapter filenames. Net: 95 papers (75 core, 20 appendix).
 
 ## First Edition — February 18, 2026
 

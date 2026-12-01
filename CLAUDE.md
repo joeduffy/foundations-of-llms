@@ -66,10 +66,11 @@ A paper does **not** belong if:
 - It is a survey or review (not a primary contribution).
 - It is overly vendor-specific without advancing the broader state of the art.
 - It is too recent to have proven its significance and is not already referenced by frontier systems.
+- It focuses on non-text modalities (e.g., vision-language or audio alignment) rather than the core text-modeling lineage; vision papers like AlexNet and ResNet appear only where they introduced general deep learning primitives essential to LLMs.
 
 # Book Structure
 
-The book is organized into eight chronological parts and two appendices:
+The book is organized into eight chronological/thematic parts and two appendices:
 
 - **Part I** – Neural Beginnings & Learning Mechanisms (1943–1990)
 - **Part II** – Sequence Models & Word Embeddings (1997–2013)
@@ -77,9 +78,9 @@ The book is organized into eight chronological parts and two appendices:
 - **Part IV** – The Transformer Era and Pretraining Revolution (2016–2019)
 - **Part V** – Emergence and Scale (2019–2020)
 - **Part VI** – Efficiency, Alignment, and Reasoning (2021–2022)
-- **Part VII** – Open LLMs and Modern Frontier (2023–2024)
-- **Part VIII** – Reasoning and the Open Frontier (2024–2026)
-- **Appendix A** – The Watch List (2018–2025)
+- **Part VII** – Open Weights and Inference Efficiency (2023–2024)
+- **Part VIII** – Verifiable Reasoning and Frontier Training (2024–2025)
+- **Appendix A** – The Watch List (2018–2026)
 - **Appendix B** – Foundations of Agents (2021–2025)
 
 Each part has a `content/partN-intro.tex` (prose), `content/partN-papers.tex` (paper includes), and individual

@@ -1,0 +1,14 @@
+% Paper Summary: Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity (Fedus, Zoph & Shazeer, 2021)
+
+\begin{papersummary}{2021}{Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity}{William Fedus, Barret Zoph, Noam Shazeer}{Switch Transformers brought sparsely-gated mixture-of-experts layers into the Transformer architecture and simplified routing to a single expert per token, demonstrating trillion-parameter language models with substantial pretraining speedups over compute-matched dense baselines.}
+
+\summaryheading{Key Ideas}
+Sparsely-gated mixture-of-experts layers (\hyperref[paper:shazeer-2017-moe]{Shazeer et al., 2017}) had originated in recurrent networks and routed each token to multiple experts, creating complex routing communication and training instability at scale. Switch Transformers replaced the feedforward sublayer of the Transformer (\hyperref[paper:vaswani-2017]{Vaswani et al., 2017}) with an expert layer and challenged the assumption that multi-expert routing was necessary: routing each token to a single top-1 expert (a ``Switch'' layer) reduced router computation, halved dispatch communication, and preserved quality. The paper introduced practical stabilization techniques for sparse Transformer training---selective full-precision routing, smaller initialization scales, expert-capacity factors with token dropping, and a differentiable auxiliary load-balancing loss---and demonstrated up to $7\times$ pretraining wall-clock speedups over dense T5 (\hyperref[paper:raffel-2019]{Raffel et al., 2019}) models at matched FLOPs, scaling up to 1.6 trillion parameters.
+
+\summaryheading{Follow-on Works}
+Switch Transformers and its contemporary GShard established the sparse-Transformer MoE template adopted across modern open and proprietary frontier models, including Mixtral, DeepSeek-V2 (\hyperref[paper:deepseek-2024-v2]{DeepSeek-AI, 2024}), DeepSeek-V3, and Qwen3 MoE. Later work refined the routing design along two axes: replacing coarse experts with fine-grained routed and shared experts (\hyperref[paper:krajewski-2024]{Krajewski et al., 2024}) and replacing the auxiliary balancing loss---whose interference with the language-modeling gradient Switch Transformers first exposed---with auxiliary-loss-free bias updates (\hyperref[paper:wang-2024-auxfree]{Wang et al., 2024}).
+
+\summaryheading{Lasting Contributions}
+This paper bridged conditional computation from the LSTM era into the Transformer era and proved that sparse routing scales smoothly to trillion-parameter language models. Its framing of capacity factors, router precision, load balancing, and FLOP-matched comparison against dense models established the experimental and engineering vocabulary of modern mixture-of-experts LLMs.
+
+\end{papersummary}

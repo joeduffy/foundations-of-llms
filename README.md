@@ -10,18 +10,18 @@ This book assembles the essential papers that shaped the development of large la
 
 ## Structure
 
-### Core Foundations (71 papers)
+### Core Foundations (75 papers)
 - **Part I**: Neural Beginnings & Learning Mechanisms (1943–1990) - 5 papers
 - **Part II**: Sequence Models & Word Embeddings (1997–2013) - 6 papers
 - **Part III**: Deep Learning & Attention (2012–2015) - 11 papers
 - **Part IV**: The Transformer Era and Pretraining Revolution (2016–2019) - 10 papers
-- **Part V**: Emergence and Scale (2019–2020) - 10 papers
-- **Part VI**: Efficiency, Alignment, and Reasoning (2021–2022) - 12 papers
-- **Part VII**: Open LLMs and Modern Frontier (2023–2024) - 9 papers
-- **Part VIII**: Reasoning and the Open Frontier (2024–2026) - 8 papers
+- **Part V**: Emergence and Scale (2019–2020) - 11 papers
+- **Part VI**: Efficiency, Alignment, and Reasoning (2021–2022) - 14 papers
+- **Part VII**: Open Weights and Inference Efficiency (2023–2024) - 12 papers
+- **Part VIII**: Verifiable Reasoning and Frontier Training (2024–2025) - 6 papers
 
-### Appendices (17 papers)
-- **Appendix A**: The Watch List (2018–2025) - 9 papers
+### Appendices (20 papers)
+- **Appendix A**: The Watch List (2018–2026) - 12 papers
 - **Appendix B**: Foundations of Agents (2021–2025) - 8 papers
 
 ## Building the Book
@@ -67,6 +67,7 @@ A paper does **not** belong if:
 - It is a survey or review (not a primary contribution).
 - It is overly vendor-specific without advancing the broader state of the art.
 - It is too recent to have proven its significance and is not already referenced by frontier systems.
+- It addresses non-text modalities (e.g., native vision-language or audio fusion) rather than the core text-modeling lineage. Vision papers such as AlexNet and ResNet are included only where they introduced general deep learning primitives essential to language models.
 
 ## Changelog
 

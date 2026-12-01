@@ -1,0 +1,14 @@
+% Paper Summary: Tensor Programs V: Tuning Large Neural Networks via Zero-Shot Hyperparameter Transfer (Yang et al., 2022)
+
+\begin{papersummary}{2022}{Tensor Programs V: Tuning Large Neural Networks via Zero-Shot Hyperparameter Transfer}{Greg Yang, Edward J. Hu, Igor Babuschkin, Szymon Sidor, Xiaodong Liu, David Farhi, Nick Ryder, Jakub Pachocki, Weizhu Chen, Jianfeng Gao}{Maximal Update Parametrization ($\mu$P) specifies width-dependent initialization and learning-rate scaling rules under which optimal hyperparameters transfer zero-shot from small proxy networks to multi-billion-parameter Transformers.}
+
+\summaryheading{Key Ideas}
+Under standard network parametrizations (\hyperref[paper:glorot-bengio-2010]{Glorot \& Bengio, 2010}), optimal learning rates, initialization variances, and multipliers drift unpredictably as model width grows, making hyperparameter tuning prohibitively expensive at frontier scale. Building on the Tensor Programs infinite-width limit theory, the authors derive Maximal Update Parametrization ($\mu$P): a set of width-scaling rules for input, hidden, and output layer initializations, per-layer learning rates, and attention logit scaling ($1/d$ rather than $1/\sqrt{d}$) ensuring that every layer's activations and feature updates remain $\Theta(1)$ as width tends to infinity. Because feature-learning dynamics stay invariant across width, the optimal hyperparameters found by sweeping a small proxy model (e.g., 40M parameters) transfer directly---``$\mu$Transfer''---to a target model orders of magnitude larger without re-tuning. The paper validates $\mu$Transfer on Transformers up to 6.7B parameters, matching or outperforming hand-tuned baselines at a tiny fraction of the tuning cost.
+
+\summaryheading{Follow-on Works}
+$\mu$P became standard practice in frontier pretraining infrastructure, adopted in models from OpenAI, Microsoft, Cerebras (Cerebras-GPT), MiniMax, and Moonshot AI. Subsequent work extended width transfer to depth scaling (CompleteP and depth-$\mu$P), studied its interaction with weight decay and AdamW (\hyperref[paper:loshchilov-2017-adamw]{Loshchilov \& Hutter, 2017}), and connected its spectral-norm update conditions directly to matrix-orthogonalizing optimizers such as Muon (\hyperref[paper:liu-2025-muon]{Liu et al., 2025}), whose shape-dependent update scaling realizes the same width-invariance principle.
+
+\summaryheading{Lasting Contributions}
+Where \hyperref[paper:kaplan-2020]{Kaplan et al.\ (2020)} and \hyperref[paper:hoffmann-2022]{Hoffmann et al.\ (2022)} made loss predictable as a function of compute, $\mu$P made optimization hyperparameters predictable as a function of scale. By replacing ad hoc large-scale tuning with a mathematically grounded scaling parametrization, it solved one of the central practical bottlenecks of training frontier-scale language models.
+
+\end{papersummary}

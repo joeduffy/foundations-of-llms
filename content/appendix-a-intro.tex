@@ -3,8 +3,11 @@
 This appendix is deliberately provisional. It holds work whose long-term significance is not yet
 settled, and it is revisited at every edition rather than left to accumulate. Papers whose impact
 proves out graduate into the main chronological sequence, and a new candidate enters only when it
-clears the same bar as everything else in this book. Most entries are recent; an older paper
-belongs here when the question it opened for language models remains undecided, as with the
+clears the same bar as everything else in this book. Most entries are recent post-transformer
+architectural bets---hybrid delta-rule linear attention, trainable sparse attention, latent-space
+expert routing, manifold-constrained residual streams, recurrent depth---alongside emerging work
+on mechanistic interpretability, synthetic pretraining data, and reasoning monitorability. An older
+paper belongs here when the question it opened for language models remains undecided, as with the
 recurrent-depth line that begins with Universal Transformers.
 
 \section*{Papers in This Appendix}
@@ -16,6 +19,8 @@ recurrent-depth line that begins with Universal Transformers.
 
 \item \textbf{Krajewski et al. (2024)} --- Refined scaling laws for fine-grained mixture-of-experts architectures.
 
+\item \textbf{Yang, Kautz \& Hatamizadeh (2024)} --- Gated Delta Networks: unifying Mamba-style exponential decay gating with delta-rule fast-weight updates in a chunkwise recurrence.
+
 \item \textbf{Geiping et al. (2025)} --- Recurrent depth at language-model scale: scaling test-time compute by iterating in latent space before emitting each token.
 
 \item \textbf{Yuan et al. (2025)} --- Native Sparse Attention: hardware-aligned trainable sparse attention achieving substantial speedups while matching full attention quality.
@@ -26,5 +31,9 @@ recurrent-depth line that begins with Universal Transformers.
 
 \item \textbf{Yang et al. (2025)} --- Synthetic bootstrapped pretraining: synthesizing new training documents from learned inter-document correlations to offset the exhaustion of high-quality pretraining text.
 
+\item \textbf{Kimi Team (2025)} --- Kimi Linear: fine-grained channel-wise gated delta attention in hybrid layers, outperforming full attention at a fraction of its memory cost.
+
 \item \textbf{Xie et al. (2025)} --- mHC: hyper-connections constrained to doubly stochastic residual mixing, restoring identity mapping for stable deep training.
+
+\item \textbf{Elango et al. (2026)} --- LatentMoE: expert computation in a compressed latent space, maximizing accuracy per FLOP and per parameter.
 \end{enumerate}

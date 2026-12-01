@@ -1,0 +1,14 @@
+% Paper Summary: YaRN: Efficient Context Window Extension of Large Language Models (Peng et al., 2023)
+
+\begin{papersummary}{2023}{YaRN: Efficient Context Window Extension of Large Language Models}{Bowen Peng, Jeffrey Quesnelle, Honglu Fan, Enrico Shippole}{YaRN extends the context length of pretrained RoPE Transformers by an order of magnitude with minimal continued training by scaling rotational frequencies selectively across wavelength bands and rescaling attention temperature.}
+
+\summaryheading{Key Ideas}
+Rotary Position Embeddings (\hyperref[paper:su-2021]{Su et al., 2021}) gave Transformers relative positional awareness, yet pretrained models degraded rapidly beyond their training context length (typically 2K--4K tokens). Earlier Position Interpolation compressed all positional frequencies uniformly, which blurred high-frequency local distinctions between adjacent tokens; NTK-aware scaling stretched wavelengths nonuniformly but still degraded at extreme extensions. YaRN (Yet another RoPE extensioN method) combines frequency-band partitioning (``NTK-by-parts'') with attention logit temperature scaling: high-frequency dimensions that encode short-range local order are left uninterpolated, low-frequency dimensions that span the full context are linearly interpolated, and intermediate bands transition smoothly between the two. A simple closed-form scaling factor $\sqrt{1/t}$ applied to the attention logits compensates for the entropy shift at longer sequences. Applied to LLaMA-2 checkpoints, YaRN extends context windows to 64K and 128K tokens using roughly $0.1\%$ of original pretraining data.
+
+\summaryheading{Follow-on Works}
+YaRN and closely related NTK-aware RoPE scaling schedules became the standard recipe for long-context mid-training across open and frontier Transformers, including DeepSeek-V2 (\hyperref[paper:deepseek-2024-v2]{DeepSeek-AI, 2024}), DeepSeek-V3, Qwen2.5/Qwen3, and Llama~3's RoPE frequency scaling. Even as hybrid linear-attention and sparse-attention architectures emerged to lower quadratic compute costs at million-token scales (\hyperref[paper:yuan-2025-nsa]{Yuan et al., 2025}; \hyperref[paper:kimi-2025-linear]{Kimi Team, 2025}), RoPE-based global attention layers continue to rely on frequency-scaled context extension derived from this work.
+
+\summaryheading{Lasting Contributions}
+YaRN solved the practical length-generalization barrier of RoPE Transformers, enabling the transition from 4K-token chatbots to 128K-token long-context models without pretraining from scratch. Its frequency-domain analysis of positional embeddings established how modern training pipelines stage context-length expansion during mid-training.
+
+\end{papersummary}

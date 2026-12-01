@@ -1,0 +1,14 @@
+% Paper Summary: Gated Delta Networks: Improving Mamba2 with Delta Rule (Yang, Kautz & Hatamizadeh, 2024)
+
+\begin{papersummary}{2024}{Gated Delta Networks: Improving Mamba2 with Delta Rule}{Songlin Yang, Jan Kautz, Ali Hatamizadeh}{Gated DeltaNet unifies Mamba-style exponential gating with the delta-rule fast-weight update in a hardware-efficient chunkwise recurrence, bridging selective state-space models and linear attention.}
+
+\summaryheading{Key Ideas}
+Linear-time sequence models had bifurcated into two camps with complementary strengths and weaknesses. Selective state-space models such as Mamba (\hyperref[paper:gu-dao-2023]{Gu \& Dao, 2023}) and Mamba-2 used data-dependent exponential decay gates that could rapidly clear outdated state, but their additive updates struggled with precise key--value overwriting during associative recall. Conversely, delta-rule linear Transformers (DeltaNet, descending from linear attention and fast-weight programmers) performed targeted rank-1 error-correcting updates---erasing the old value associated with a key before writing the new one---but lacked an explicit forgetting mechanism to reset global memory. Gated DeltaNet combines both in a single recurrence: a learned scalar decay gate clears stale state while a Householder-structured delta update selectively overwrites targeted key--value associations. Crucially, the authors derive an extended WY representation that enables a chunkwise parallel algorithm exploiting tensor-core matrix multiplications on GPUs, making training competitive with FlashAttention (\hyperref[paper:dao-2022]{Dao et al., 2022}) while maintaining constant-size recurrent state at inference.
+
+\summaryheading{Follow-on Works}
+Gated DeltaNet became the direct architectural bridge from selective SSMs to frontier hybrid linear-attention models. Interleaved with periodic full-attention layers, Gated DeltaNet was adopted in Qwen3-Next, and Kimi Linear (\hyperref[paper:kimi-2025-linear]{Kimi Team, 2025}) generalized its scalar per-head decay gate into fine-grained channel-wise gating (Kimi Delta Attention) and scaled the hybrid layout to trillion-parameter production models. Its chunkwise WY formulation also became standard in open kernel libraries such as Flash Linear Attention.
+
+\summaryheading{Lasting Contributions}
+By synthesizing selective decay (from SSMs) with targeted error-correcting memory updates (from delta-rule linear attention), Gated DeltaNet resolved the central expressivity limitation of fixed-state sequence models. Whether pure or hybrid delta-rule layers ultimately displace dense attention remains an open Watch List question, but this paper established the mathematical and hardware-aligned template that current frontier hybrids build upon.
+
+\end{papersummary}

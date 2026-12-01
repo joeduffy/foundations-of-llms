@@ -42,7 +42,7 @@ setup:
 # Clean build artifacts
 clean:
 	@echo "Cleaning build artifacts..."
-	@rm -f $(OUTPUT_DIR)/*.aux $(OUTPUT_DIR)/*.log $(OUTPUT_DIR)/*.toc $(OUTPUT_DIR)/*.out $(OUTPUT_DIR)/*.fdb_latexmk $(OUTPUT_DIR)/*.fls
+	@rm -f $(OUTPUT_DIR)/*.aux $(OUTPUT_DIR)/*.log $(OUTPUT_DIR)/*.toc $(OUTPUT_DIR)/*.out $(OUTPUT_DIR)/*.idx $(OUTPUT_DIR)/*.ilg $(OUTPUT_DIR)/*.ind $(OUTPUT_DIR)/*.fdb_latexmk $(OUTPUT_DIR)/*.fls
 
 # Clean everything including the final PDFs
 distclean: clean

@@ -1,0 +1,14 @@
+% Paper Summary: STaR: Bootstrapping Reasoning With Reasoning (Zelikman et al., 2022)
+
+\begin{papersummary}{2022}{STaR: Bootstrapping Reasoning With Reasoning}{Eric Zelikman, Yuhuai Wu, Jesse Mu, Noah D. Goodman}{STaR showed that a language model can iteratively improve its own multi-step reasoning by generating chains of thought, filtering them against verifiable final answers, and fine-tuning on the trajectories that succeed.}
+
+\summaryheading{Key Ideas}
+Chain-of-thought prompting (\hyperref[paper:wei-2022]{Wei et al., 2022}) improved reasoning at inference time, but eliciting rationales without massive human-written explanation corpora remained an open problem. Self-Taught Reasoner (STaR) turns outcome correctness into a self-supervised training loop: starting from a small set of few-shot rationale exemplars, the model generates step-by-step rationales and answers on a dataset with known final answers; trajectories that reach the correct answer are kept, and the model is fine-tuned on them. For problems the model initially misses, STaR adds \emph{rationalization}---conditioning the model on the ground-truth answer to work backward and generate a valid rationale, then training on that rationale without the answer hint. Repeating this generate--verify--train outer loop substantially improves accuracy on arithmetic, commonsense QA, and GSM8K (\hyperref[paper:cobbe-2021-gsm8k]{Cobbe et al., 2021}) over both direct fine-tuning and few-shot prompting alone.
+
+\summaryheading{Follow-on Works}
+STaR established the expert-iteration / rejection-sampling fine-tuning paradigm for language model reasoning, extended by ReST, ReST\textsuperscript{EM}, and Quiet-STaR (which generalized rationale generation to hidden internal thoughts before every token). Its core loop---sample reasoning chains, score them against an objective ground-truth check, and update the policy on what succeeds---is the direct conceptual precursor to online reinforcement learning with verifiable rewards in T\"ulu~3 (\hyperref[paper:lambert-2024-tulu3]{Lambert et al., 2024}), DeepSeekMath (\hyperref[paper:shao-2024-grpo]{Shao et al., 2024}), and DeepSeek-R1 (\hyperref[paper:deepseek-2025-r1]{DeepSeek-AI, 2025}).
+
+\summaryheading{Lasting Contributions}
+STaR bridged the gap between prompted reasoning and trained reasoning. It demonstrated that verifiable final answers alone supply enough signal for a language model to bootstrap its own intermediate reasoning process without human-annotated traces---the foundational insight on which the reinforcement-learning reasoning era was built.
+
+\end{papersummary}
